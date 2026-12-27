@@ -14,3 +14,7 @@ jobs:
             - name: Build course
               run: |
                 /bin/bash -x ./scripts/build_course.sh practicum
+            - name: Check PDF and local references
+              run: |
+                test -s practicum/Course.pdf
+                ruby scripts/check_references.rb practicum/Course.adoc

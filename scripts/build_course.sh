@@ -30,6 +30,10 @@ while [ "$1" != "" ]; do
             exit 0
             ;;
         -o|--out)
+            if [[ $# -lt 2 || -z "$2" || "$2" == -* ]]; then
+                echo "Missing filename after $1" >&2
+                exit 1
+            fi
             FILENAME=$2
             shift 2
             ;;
@@ -39,7 +43,11 @@ while [ "$1" != "" ]; do
             exit 1
             ;;
         *)
-            if [ -d "$ROOTDIR/$1" ] ; then
+            if [ "$#" -ne 1 ]; then
+                echo "Unexpected argument: $2" >&2
+                exit 1
+            fi
+            if [ -f "$ROOTDIR/$1/Makefile" ]; then
                 COURSEDIR=$(realpath "$ROOTDIR/$1")
                 break
             else
@@ -58,7 +66,9 @@ if [ "$COURSEDIR" == "" ]; then
 fi
 
 if [ "$FILENAME" != "" ]; then
-    MAKEOPTS+=("RESULT_PDF=${FILENAME}.pdf")
+    # Keep the filename out of make's whitespace-separated target list.
+    export COURSE_OUTPUT="${FILENAME}.pdf"
+    MAKEOPTS+=(custom-pdf)
 fi
 
 # Build selected course
