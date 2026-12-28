@@ -2284,6 +2284,7 @@ stem:[$y_{n+1}=y_n(1.5-0.5xy_n^2)$]
 Source: 
 
 https://en.algorithmica.org/hpc/arithmetic/rsqrt/ — подробнее про саму мат. идею и битовые операции в алгоритме
+
 https://betterexplained.com/articles/understanding-quakes-fast-inverse-square-root/ — подробнее про метод Ньютона
 
 == Арифметика с фиксированной точкой. Точность и ошибки в вычислениях в сравнении с float/double.
